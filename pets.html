@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Pets | Happy Paws Pet Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #f8fafc;
+            --accent: #f59e0b;
+            --text-main: #1e293b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            color: var(--text-main);
+            scroll-behavior: smooth;
+        }
+
+        .premium-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            background: white;
+        }
+
+        .premium-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: var(--primary);
+        }
+
+        .pet-image-container {
+            overflow: hidden;
+            border-radius: 12px 12px 0 0;
+            height: 240px;
+        }
+
+        .pet-image {
+            transition: transform 0.6s ease;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .premium-card:hover .pet-image {
+            transform: scale(1.1);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-premium:hover {
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .category-badge {
+            backdrop-filter: blur(4px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Modal styling */
+        #adoptionModal {
+            display: none;
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+                        </svg>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight text-slate-900">Happy<span class="text-indigo-600">Paws</span></span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="nav-link text-slate-600 font-medium">Home</a>
+                    <a href="#" class="nav-link text-indigo-600 font-bold">Available Pets</a>
+                    <a href="#" class="nav-link text-slate-600 font-medium">Services</a>
+                    <a href="#" class="nav-link text-slate-600 font-medium">About Us</a>
+                    <a href="#" class="nav-link text-slate-600 font-medium">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button class="p-2 text-slate-400 hover:text-indigo-600 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </button>
+                    <a href="#" class="hidden sm:block btn-premium text-white px-6 py-2.5 rounded-full font-semibold">Join Community</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="py-16 px-4 bg-slate-50">
+        <div class="max-w-7xl mx-auto text-center">
+            <span class="text-indigo-600 font-bold tracking-widest uppercase text-sm">Meet Your New Best Friend</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mt-4 mb-6">Our Lovable Companions</h1>
+            <p class="text-slate-600 max-w-2xl mx-auto text-lg">Every pet deserves a loving home. Browse through our premium selection of healthy, happy animals waiting to meet you.</p>
+        </div>
+    </header>
+
+    <!-- Filter Section -->
+    <section class="py-8 bg-white border-b border-slate-100 sticky top-20 z-40">
+        <div class="max-w-7xl mx-auto px-4 overflow-x-auto whitespace-nowrap scrollbar-hide flex justify-center gap-4">
+            <button onclick="filterPets('all')" class="filter-btn active px-6 py-2 rounded-full border border-slate-200 font-medium hover:border-indigo-600 hover:text-indigo-600">All Pets</button>
+            <button onclick="filterPets('dog')" class="filter-btn px-6 py-2 rounded-full border border-slate-200 font-medium hover:border-indigo-600 hover:text-indigo-600">Dogs</button>
+            <button onclick="filterPets('cat')" class="filter-btn px-6 py-2 rounded-full border border-slate-200 font-medium hover:border-indigo-600 hover:text-indigo-600">Cats</button>
+            <button onclick="filterPets('bird')" class="filter-btn px-6 py-2 rounded-full border border-slate-200 font-medium hover:border-indigo-600 hover:text-indigo-600">Birds</button>
+            <button onclick="filterPets('rabbit')" class="filter-btn px-6 py-2 rounded-full border border-slate-200 font-medium hover:border-indigo-600 hover:text-indigo-600">Rabbits</button>
+            <button onclick="filterPets('fish')" class="filter-btn px-6 py-2 rounded-full border border-slate-200 font-medium hover:border-indigo-600 hover:text-indigo-600">Fish</button>
+        </div>
+    </section>
+
+    <!-- Pets Grid -->
+    <main class="max-w-7xl mx-auto px-4 py-16">
+        <div id="petsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Cards will be injected here by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Adoption Success Modal -->
+    <div id="adoptionModal" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/50">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl scale-in transform transition-all">
+            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 mb-2">Request Sent!</h3>
+            <p class="text-slate-600 mb-8">Thank you for your interest in <span id="modalPetName" class="font-bold text-indigo-600"></span>. Our adoption counselor will contact you shortly.</p>
+            <button onclick="closeModal()" class="w-full btn-premium text-white py-3 rounded-xl font-bold">Got it!</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="space-y-6">
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+                            </svg>
+                        </div>
+                        <span class="text-2xl font-bold tracking-tight">Happy<span class="text-indigo-400">Paws</span></span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed">Providing premium care and finding forever homes for the most lovable pets since 2010. Your companion's happiness is our mission.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.058-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-4 text-slate-400">
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Our History</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">How to Adopt</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Pet Care Tips</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Visit Our Store</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Support</h4>
+                    <ul class="space-y-4 text-slate-400">
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">FAQs</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Shipping Policy</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Join Our Newsletter</h4>
+                    <p class="text-slate-400 mb-4">Get the latest pet updates and special offers.</p>
+                    <div class="relative">
+                        <input type="email" placeholder="Email Address" class="w-full bg-slate-800 border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-indigo-600 outline-none text-white">
+                        <button class="absolute right-2 top-2 bg-indigo-600 p-1.5 rounded-lg hover:bg-indigo-500 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-slate-800 text-center text-slate-500 text-sm">
+                <p>&copy; 2024 Happy Paws Pet Shop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const petsData = [
+            {
+                id: 1,
+                name: "Luna",
+                type: "dog",
+                image: "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&q=80&w=800",
+                description: "Energetic Golden Retriever puppy, loves playing fetch.",
+                price: "$850"
+            },
+            {
+                id: 2,
+                name: "Oliver",
+                type: "cat",
+                image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=800",
+                description: "Gentle British Shorthair with striking blue eyes.",
+                price: "$600"
+            },
+            {
+                id: 3,
+                name: "Pip",
+                type: "bird",
+                image: "https://images.unsplash.com/photo-1522926193341-e9fed19c7dfa?auto=format&fit=crop&q=80&w=800",
+                description: "Colorful Parakeet that can whistle several tunes.",
+                price: "$120"
+            },
+            {
+                id: 4,
+                name: "Snowball",
+                type: "rabbit",
+                image: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&q=80&w=800",
+                description: "Fluffy Holland Lop, very social and potty trained.",
+                price: "$150"
+            },
+            {
+                id: 5,
+                name: "Nemo",
+                type: "fish",
+                image: "https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&q=80&w=800",
+                description: "Vibrant Clownfish, perfect for saltwater aquariums.",
+                price: "$45"
+            },
+            {
+                id: 6,
+                name: "Max",
+                type: "dog",
+                image: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=800",
+                description: "French Bulldog, calm temperament and great with kids.",
+                price: "$1200"
+            },
+            {
+                id: 7,
+                name: "Cleo",
+                type: "cat",
+                image: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&q=80&w=800",
+                description: "Elegant Siamese cat, loves attention and soft blankets.",
+                price: "$550"
+            },
+            {
+                id: 8,
+                name: "Blue",
+                type: "bird",
+                image: "https://images.unsplash.com/photo-1444464666168-49d633b867ad?auto=format&fit=crop&q=80&w=800",
+                description: "Beautiful Macaw, intelligent and very vocal.",
+                price: "$950"
+            }
+        ];
+
+        function createPetCard(pet) {
+            return `
+                <div class="premium-card rounded-3xl overflow-hidden flex flex-col h-full" data-category="${pet.type}">
+                    <div class="pet-image-container relative">
+                        <img src="${pet.image}" alt="${pet.name}" class="pet-image" loading="lazy">
+                        <div class="category-badge absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-indigo-600 shadow-sm border border-white/50">
+                            ${pet.type}
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-slate-900">${pet.name}</h3>
+                            <span class="text-indigo-600 font-bold">${pet.price}</span>
+                        </div>
+                        <p class="text-slate-500 text-sm mb-6 flex-grow leading-relaxed">
+                            ${pet.description}
+                        </p>
+                        <button onclick="adoptPet('${pet.name}')" class="w-full btn-premium text-white py-3 rounded-2xl font-bold text-sm tracking-wide">
+                            Adopt Now
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPets(filter = 'all') {
+            const grid = document.getElementById('petsGrid');
+            grid.innerHTML = '';
+            
+            const filteredPets = filter === 'all' 
+                ? petsData 
+                : petsData.filter(pet => pet.type === filter);
+
+            if (filteredPets.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-20 text-center">
+                        <p class="text-slate-400 text-lg">No ${filter}s currently available. Check back soon!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredPets.forEach(pet => {
+                grid.innerHTML += createPetCard(pet);
+            });
+        }
+
+        function filterPets(category) {
+            // Update active state of buttons
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Render filtered pets
+            renderPets(category);
+        }
+
+        function adoptPet(name) {
+            const modal = document.getElementById('adoptionModal');
+            const modalPetName = document.getElementById('modalPetName');
+            modalPetName.innerText = name;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Prevent scroll
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('adoptionModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restore scroll
+        }
+
+        // Close modal on click outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('adoptionModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPets();
+        });
+    </script>
+</body>
+</html>

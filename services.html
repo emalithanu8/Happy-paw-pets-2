@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Happy Paws Pet Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --accent: #f43f5e;
+            --soft-bg: #f8fafc;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--soft-bg);
+            color: #334155;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #e2e8f0;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
+        }
+
+        .icon-circle {
+            background: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 100%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed w-full z-50 top-0 left-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-2">
+                    <svg class="w-10 h-10 text-indigo-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 2a4 4 0 00-4 4c0 1.1.9 2 2 2h4a2 2 0 002-2 4 4 0 00-4-4zM2 11a4 4 0 014-4h8a4 4 0 014 4v2a4 4 0 01-4 4H6a4 4 0 01-4-4v-2z" />
+                    </svg>
+                    <span class="text-2xl font-bold tracking-tight text-slate-800">Happy<span class="text-indigo-600">Paws</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 font-medium text-slate-600">
+                    <a href="#" class="hover:text-indigo-600 transition">Home</a>
+                    <a href="#" class="text-indigo-600 font-semibold border-b-2 border-indigo-600">Services</a>
+                    <a href="#" class="hover:text-indigo-600 transition">Shop</a>
+                    <a href="#" class="hover:text-indigo-600 transition">Contact</a>
+                </div>
+                <button class="bg-indigo-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-indigo-700 transition">
+                    Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-40 pb-20 px-4 text-center bg-white">
+        <div class="max-w-3xl mx-auto">
+            <span class="text-indigo-600 font-bold tracking-widest uppercase text-sm">Our Expertise</span>
+            <h1 class="text-5xl md:text-6xl mt-4 mb-6 text-slate-900 leading-tight">Premium Care for Your Best Friends</h1>
+            <p class="text-lg text-slate-500 leading-relaxed">
+                At Happy Paws, we believe every pet deserves a royal treatment. Explore our comprehensive range of services designed to keep your companions healthy, happy, and looking their absolute best.
+            </p>
+        </div>
+    </header>
+
+    <!-- Services Grid -->
+    <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <!-- Pet Grooming -->
+            <div class="service-card bg-white p-8 rounded-3xl text-center">
+                <div class="icon-circle w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-10 h-10 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 11-4.243 4.243 3 3 0 014.243-4.243zm0-5.758a3 3 0 11-4.243-4.242 3 3 0 014.243 4.242z" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-800 mb-4">Pet Grooming</h3>
+                <p class="text-slate-500 mb-8 leading-relaxed">Professional styling, spa baths, and nail trimming to keep your pets fresh and confident.</p>
+                <button class="btn-gradient w-full py-3 rounded-2xl text-white font-bold shadow-lg">Book Service</button>
+            </div>
+
+            <!-- Pet Vaccination -->
+            <div class="service-card bg-white p-8 rounded-3xl text-center">
+                <div class="icon-circle w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-10 h-10 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.628.293a2 2 0 01-.82.204h-.21a2 2 0 01-.82-.204l-.628-.293a6 6 0 00-3.86-.517l-2.387.477a2 2 0 00-1.022.547l-.34.34a2 2 0 000 2.828l1.246 1.246a2 2 0 002.828 0l.34-.34a2 2 0 00.547-1.022l.477-2.387a6 6 0 00-.517-3.86l-.293-.628a2 2 0 01-.204-.82v-.21a2 2 0 01.204-.82l.293-.628a6 6 0 00.517-3.86l-.477-2.387a2 2 0 00-.547-1.022l-.34-.34a2 2 0 00-2.828 0l-1.246 1.246a2 2 0 000 2.828l.34.34z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v4m0 4h.01" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-800 mb-4">Pet Vaccination</h3>
+                <p class="text-slate-500 mb-8 leading-relaxed">Certified veterinary care including core vaccines and health check-ups for longevity.</p>
+                <button class="btn-gradient w-full py-3 rounded-2xl text-white font-bold shadow-lg">Book Service</button>
+            </div>
+
+            <!-- Pet Food Supply -->
+            <div class="service-card bg-white p-8 rounded-3xl text-center">
+                <div class="icon-circle w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-10 h-10 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.703 2.703 0 00-3 0 2.704 2.704 0 01-3 0 2.703 2.703 0 00-3 0 2.704 2.704 0 01-1.5-.454M3 20h18M3 20c0-4.418 4.03-8 9-8s9 3.582 9 8m-9-8V4m0 0l2 2m-2-2L10 6" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-800 mb-4">Pet Food Supply</h3>
+                <p class="text-slate-500 mb-8 leading-relaxed">Premium organic nutrition and dietary plans tailored to your pet's specific breed and age.</p>
+                <button class="btn-gradient w-full py-3 rounded-2xl text-white font-bold shadow-lg">Book Service</button>
+            </div>
+
+            <!-- Pet Accessories -->
+            <div class="service-card bg-white p-8 rounded-3xl text-center">
+                <div class="icon-circle w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-10 h-10 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-800 mb-4">Pet Accessories</h3>
+                <p class="text-slate-500 mb-8 leading-relaxed">Explore a curated collection of designer leashes, beds, and smart toys for modern pets.</p>
+                <button class="btn-gradient w-full py-3 rounded-2xl text-white font-bold shadow-lg">Book Service</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-20 pb-10 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <svg class="w-8 h-8 text-indigo-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2a4 4 0 00-4 4c0 1.1.9 2 2 2h4a2 2 0 002-2 4 4 0 00-4-4zM2 11a4 4 0 014-4h8a4 4 0 014 4v2a4 4 0 01-4 4H6a4 4 0 01-4-4v-2z" />
+                        </svg>
+                        <span class="text-2xl font-bold tracking-tight">Happy<span class="text-indigo-400">Paws</span></span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed">Providing high-end care and premium products for the most important members of your family since 2010.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-4 text-slate-400">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Service Plans</a></li>
+                        <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Connect</h4>
+                    <p class="text-slate-400 mb-4">Stay updated with pet care tips and new arrivals.</p>
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition cursor-pointer">
+                            <span class="text-xs">FB</span>
+                        </div>
+                        <div class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition cursor-pointer">
+                            <span class="text-xs">IG</span>
+                        </div>
+                        <div class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition cursor-pointer">
+                            <span class="text-xs">TW</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-800 text-center text-slate-500 text-sm">
+                <p>© 2024 Happy Paws Pet Shop. All rights reserved. Built for happy tails.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple interactive feedback for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const originalText = this.innerText;
+                if (originalText === 'Book Service') {
+                    this.innerText = 'Redirecting...';
+                    this.style.opacity = '0.7';
+                    setTimeout(() => {
+                        this.innerText = originalText;
+                        this.style.opacity = '1';
+                    }, 1500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

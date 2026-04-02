@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Paws Pet Shop | Premium Pet Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #14b8a6;
+            --primary-dark: #0d9488;
+            --secondary: #f59e0b;
+            --bg-soft: #f8fafc;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--bg-soft);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+        }
+
+        .pet-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .pet-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+
+        .btn-hover:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(20, 184, 166, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+
+        /* Mobile Menu Overlay */
+        #mobile-menu {
+            display: none;
+        }
+        #mobile-menu.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-teal-500 p-2 rounded-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.172C10 3.125 11.517 1 13.5 1s3.5 2.125 3.5 4.172C17 7.219 15.483 9.344 13.5 9.344c-1.983 0-3.5-2.125-3.5-4.172Z"/><path d="M14 15.172C14 13.125 15.517 11 17.5 11s3.5 2.125 3.5 4.172c0 2.047-1.517 4.172-3.5 4.172-1.983 0-3.5-2.125-3.5-4.172Z"/><path d="M2 15.172C2 13.125 3.517 11 5.5 11s3.5 2.125 3.5 4.172c0 2.047-1.517 4.172-3.5 4.172C3.517 19.344 2 17.219 2 15.172Z"/><path d="M7 5.172C7 3.125 8.517 1 10.5 1S14 3.125 14 5.172C14 7.219 12.483 9.344 10.5 9.344 8.517 9.344 7 7.219 7 5.172Z"/><path d="M12 21c-3.314 0-6-2.462-6-5.5 0-1.38.563-2.63 1.472-3.538l.028-.028C8.41 11.028 9.634 10.5 11 10.5h2c1.366 0 2.59.528 3.5 1.434l.028.028c.909.907 1.472 2.158 1.472 3.538 0 3.038-2.686 5.5-6 5.5Z"/></svg>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-teal-600">Happy Paws</span>
+            </div>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                <a href="#" class="text-teal-600 hover:text-teal-500">Home</a>
+                <a href="#" class="hover:text-teal-500">About Us</a>
+                <a href="#" class="hover:text-teal-500">Pets</a>
+                <a href="#" class="hover:text-teal-500">Services</a>
+                <a href="#" class="hover:text-teal-500">Contact</a>
+            </div>
+
+            <button class="hidden md:block bg-teal-600 text-white px-6 py-2.5 rounded-full text-sm font-bold btn-hover">
+                Sign In
+            </button>
+
+            <!-- Mobile Toggle -->
+            <button class="md:hidden text-slate-600" onclick="toggleMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white flex-col items-center justify-center gap-6 text-xl font-bold z-50 transition-all duration-300">
+            <button class="absolute top-6 right-6" onclick="toggleMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <a href="#" onclick="toggleMenu()">Home</a>
+            <a href="#" onclick="toggleMenu()">About Us</a>
+            <a href="#" onclick="toggleMenu()">Pets</a>
+            <a href="#" onclick="toggleMenu()">Services</a>
+            <a href="#" onclick="toggleMenu()">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-gradient pt-32 pb-20 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1 animate-fade-in">
+                <span class="inline-block px-4 py-1.5 bg-teal-100 text-teal-700 rounded-full text-xs font-bold uppercase tracking-widest mb-6">Your Pet's Happy Place</span>
+                <h1 class="text-5xl md:text-7xl font-bold text-slate-900 leading-tight mb-6">
+                    Find Your New <span class="text-teal-600">Best Friend</span> Today.
+                </h1>
+                <p class="text-lg text-slate-600 mb-8 leading-relaxed max-w-lg">
+                    Welcome to Happy Paws Pet Shop. We provide a premium experience for you and your beloved companions. From playful pups to cuddly kittens, find everything you need here.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button class="bg-teal-600 text-white px-8 py-4 rounded-2xl font-bold text-lg btn-hover shadow-lg">
+                        Shop Now
+                    </button>
+                    <button class="bg-white text-slate-800 border border-slate-200 px-8 py-4 rounded-2xl font-bold text-lg hover:bg-slate-50 transition-colors">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 relative animate-fade-in delay-1">
+                <!-- Main Hero Image -->
+                <div class="rounded-[40px] overflow-hidden shadow-2xl relative z-10">
+                    <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&q=80&w=1000" 
+                         alt="Happy Dog" class="w-full h-[500px] object-cover">
+                </div>
+                <!-- Decorative Elements -->
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-3xl shadow-xl z-20 flex items-center gap-4 animate-fade-in delay-2">
+                    <div class="bg-amber-100 p-3 rounded-2xl">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-bold uppercase">Vet Approved</p>
+                        <p class="text-sm font-bold">100% Quality Care</p>
+                    </div>
+                </div>
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-teal-200 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-pulse"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Section -->
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-slate-900 mb-4">Meet Our Featured Pets</h2>
+                <p class="text-slate-500 max-w-xl mx-auto">Discover the perfect companion for your home. Our pets are raised in a healthy, loving environment and ready to meet you!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Dog Card -->
+                <div class="pet-card group bg-slate-50 rounded-[32px] overflow-hidden">
+                    <div class="h-72 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=600" 
+                             alt="Dog" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-white/90 backdrop-blur px-4 py-1 rounded-full text-xs font-bold text-teal-600">Available</span>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2">Golden Pups</h3>
+                        <p class="text-slate-500 text-sm mb-6">Loyal, playful, and energetic. The perfect family addition for active homes.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-slate-900">$1,200</span>
+                            <button class="text-teal-600 font-bold text-sm hover:underline">View Details →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cat Card -->
+                <div class="pet-card group bg-slate-50 rounded-[32px] overflow-hidden">
+                    <div class="h-72 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1514888286872-6db7a30e17a4?auto=format&fit=crop&q=80&w=600" 
+                             alt="Cat" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-white/90 backdrop-blur px-4 py-1 rounded-full text-xs font-bold text-teal-600">Featured</span>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2">Calico Kittens</h3>
+                        <p class="text-slate-500 text-sm mb-6">Graceful and affectionate. These calm companions love cozy corners and cuddles.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-slate-900">$450</span>
+                            <button class="text-teal-600 font-bold text-sm hover:underline">View Details →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rabbit Card -->
+                <div class="pet-card group bg-slate-50 rounded-[32px] overflow-hidden">
+                    <div class="h-72 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&q=80&w=600" 
+                             alt="Rabbit" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-white/90 backdrop-blur px-4 py-1 rounded-full text-xs font-bold text-teal-600">New Arrival</span>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-2">Mini Lop Rabbit</h3>
+                        <p class="text-slate-500 text-sm mb-6">Gentle and quiet. Ideal for indoor living and families with small children.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-slate-900">$120</span>
+                            <button class="text-teal-600 font-bold text-sm hover:underline">View Details →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
+                <div class="max-w-xs">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="bg-teal-500 p-1.5 rounded-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-3.314 0-6-2.462-6-5.5 0-1.38.563-2.63 1.472-3.538l.028-.028C8.41 11.028 9.634 10.5 11 10.5h2c1.366 0 2.59.528 3.5 1.434l.028.028c.909.907 1.472 2.158 1.472 3.538 0 3.038-2.686 5.5-6 5.5Z"/></svg>
+                        </div>
+                        <span class="text-white text-lg font-bold">Happy Paws</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">
+                        The world's leading destination for premium pet care, adoption, and supplies. We treat every pet like family.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-12 text-sm">
+                    <div>
+                        <h4 class="text-white font-bold mb-6">Quick Links</h4>
+                        <ul class="space-y-4">
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">Home</a></li>
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">About Us</a></li>
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">Pets</a></li>
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">Services</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-6">Resources</h4>
+                        <ul class="space-y-4">
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">Pet Care Tips</a></li>
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">Adoption Process</a></li>
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">FAQs</a></li>
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">Support</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <h4 class="text-white font-bold mb-6">Newsletter</h4>
+                        <p class="mb-4">Get the latest pet tips and offers.</p>
+                        <div class="flex bg-slate-900 border border-slate-800 rounded-xl p-1">
+                            <input type="email" placeholder="Email" class="bg-transparent border-none focus:ring-0 text-sm px-3 w-full">
+                            <button class="bg-teal-600 text-white p-2 rounded-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+                <p>&copy; 2024 Happy Paws Pet Shop. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+            
+            if (menu.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Simple scroll animation trigger
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.pet-card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                if(cardTop < window.innerHeight - 50) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
